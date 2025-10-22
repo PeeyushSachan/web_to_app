@@ -39,7 +39,7 @@ class _WebViewStackState extends State<WebViewStack> {
         // Add from here...
         onNavigationRequest: (navigation) {
           final host = Uri.parse(navigation.url).host;
-          if (host.contains('youtube.com')) {
+          if (host.contains('youtubedf.com')) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(

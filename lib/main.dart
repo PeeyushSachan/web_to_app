@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:web_to_app/navigation_controls.dart';
+import 'package:web_to_app/src/menu.dart';
 import 'package:web_to_app/src/web_view_stack.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
@@ -38,6 +39,7 @@ class _WebViewAppState extends State<WebViewApp> {
     
        actions: [
         NavigationControls(controller: controller),
+        Menu(controller: controller)
        ]
       ),
       body: WebViewStack(controller: controller)
