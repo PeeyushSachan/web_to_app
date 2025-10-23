@@ -3,6 +3,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 
 enum _MenuOptions {
   navigationDelegate,
+  //userAgent,
 }
 
 class Menu extends StatefulWidget {
@@ -22,6 +23,15 @@ class _MenuState extends State<Menu> {
         switch (value) {
           case _MenuOptions.navigationDelegate:
             await  widget.controller.loadRequest(Uri.parse('https://youtube.com'));
+
+            // case _MenuOptions.userAgent :
+            // final userAgent = await widget.controller.runJavaScriptReturningResult('navigator.userAgent');
+
+            // if(!context.mounted) return;
+
+            //    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            //   content: Text('$userAgent'),
+            // ));   
         }
       },
       
@@ -30,6 +40,11 @@ class _MenuState extends State<Menu> {
           value: _MenuOptions.navigationDelegate,
           child: Text('Navigate to YouTube'),
         ),
+
+        //         const PopupMenuItem<_MenuOptions>(                // Add from here
+        //   value: _MenuOptions.userAgent,
+        //   child: Text('Show user-agent'),
+        // ),  
       ],
       
       

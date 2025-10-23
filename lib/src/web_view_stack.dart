@@ -17,7 +17,7 @@ class _WebViewStackState extends State<WebViewStack> {
     // TODO: implement initState
     super.initState();
 
-    widget.controller.setNavigationDelegate(
+    widget.controller..setNavigationDelegate(               // .. is used here
       NavigationDelegate(
         onPageStarted: (url) {
           setState(() {
@@ -36,24 +36,24 @@ class _WebViewStackState extends State<WebViewStack> {
         },
 
 
-        // Add from here...
-        onNavigationRequest: (navigation) {
-          final host = Uri.parse(navigation.url).host;
-          if (host.contains('youtubedf.com')) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  'Blocking navigation to $host',
-                ),
-              ),
-            );
-            return NavigationDecision.prevent;
-          }
-          return NavigationDecision.navigate;
-        },
-        // ...to here.
+        // // Add from here...
+        // onNavigationRequest: (navigation) {
+        //   final host = Uri.parse(navigation.url).host;
+        //   if (host.contains('youtubedf.com')) {
+        //     ScaffoldMessenger.of(context).showSnackBar(
+        //       SnackBar(
+        //         content: Text(
+        //           'Blocking navigation to $host',
+        //         ),
+        //       ),
+        //     );
+        //     return NavigationDecision.prevent;
+        //   }
+        //   return NavigationDecision.navigate;
+        // },
+        // // ...to here.
       ),
-    );
+    )..setJavaScriptMode(JavaScriptMode.unrestricted);  // this is eble the js on whole project
   }
 
   @override
