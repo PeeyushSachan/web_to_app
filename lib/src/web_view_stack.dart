@@ -36,24 +36,28 @@ class _WebViewStackState extends State<WebViewStack> {
         },
 
 
-        // // Add from here...
-        // onNavigationRequest: (navigation) {
-        //   final host = Uri.parse(navigation.url).host;
-        //   if (host.contains('youtubedf.com')) {
-        //     ScaffoldMessenger.of(context).showSnackBar(
-        //       SnackBar(
-        //         content: Text(
-        //           'Blocking navigation to $host',
-        //         ),
-        //       ),
-        //     );
-        //     return NavigationDecision.prevent;
-        //   }
-        //   return NavigationDecision.navigate;
-        // },
-        // // ...to here.
+        // Add from here...
+        onNavigationRequest: (navigation) {
+          final host = Uri.parse(navigation.url).host;
+          if (host.contains('youtubedf.com')) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  'Blocking navigation to $host',
+                ),
+              ),
+            );
+            return NavigationDecision.prevent;
+          }
+          return NavigationDecision.navigate;
+        },
+        // ...to here.
       ),
-    )..setJavaScriptMode(JavaScriptMode.unrestricted);  // this is eble the js on whole project
+    )..setJavaScriptMode(JavaScriptMode.unrestricted)..addJavaScriptChannel('SnackBar', onMessageReceived: (message){
+
+ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message.message)));
+
+    });
   }
 
   @override
